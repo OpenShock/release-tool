@@ -443,3 +443,11 @@ When `GITHUB_TOKEN` is set with sufficient permissions, the tool enriches releas
 - **Contributors**: commit authors since the previous tag are listed in `release.json` and in a `### Contributors` section in the release notes, excluding maintainers (admin/maintain collaborators) and bot accounts
 
 Both require `fetch-depth: 0` so the previous tag is reachable. Enrichment is skipped under `--dry-run`.
+
+## Security
+
+Found a security vulnerability? **Please do not open a public issue.** Report it privately as described in the [OpenShock security policy](https://github.com/OpenShock/.github/blob/master/SECURITY.md).
+
+## Sponsor
+
+You can support the OpenShock dev team here: [Sponsor OpenShock](https://github.com/sponsors/OpenShock)
