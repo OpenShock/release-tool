@@ -11,27 +11,35 @@
   "automergeType": "pr",
   "automergeStrategy": "squash",
   "platformAutomerge": false,
+  "updateNotScheduled": false,
   "postUpdateOptions": ["gomodTidy"],
   "packageRules": [
     {
-      "description": "One PR for all GitHub Actions updates",
+      "description": "GitHub Actions: one PR for every action update",
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["action"],
       "groupName": "github-actions"
     },
     {
-      "description": "GitHub Actions digest, patch and minor bumps merge themselves",
+      "description": "GitHub Actions: digest, patch and minor updates merge themselves, majors wait for a human",
       "matchManagers": ["github-actions"],
       "matchDepTypes": ["action"],
       "matchUpdateTypes": ["digest", "pinDigest", "patch", "minor"],
       "automerge": true
     },
     {
-      "description": "One PR for all non-major Go module updates, which merges itself. Majors always wait for a human",
+      "description": "Go modules: one PR for every non-major update, which merges itself. Majors wait for a human",
       "matchManagers": ["gomod"],
       "matchUpdateTypes": ["minor", "patch"],
       "groupName": "go non-major",
       "automerge": true
+    },
+    {
+      "description": "Go toolchain: the go and toolchain lines in go.mod and the Go images move together in one PR, majors included, and wait for a human",
+      "matchDepNames": ["go", "golang"],
+      "groupName": "go toolchain",
+      "separateMajorMinor": false,
+      "automerge": false
     }
   ]
 }
