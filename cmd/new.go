@@ -7,8 +7,8 @@ import (
 	"regexp"
 	"strings"
 
+	"charm.land/huh/v2"
 	"github.com/OpenShock/release-tool/internal/changes"
-	"github.com/charmbracelet/huh"
 	"github.com/spf13/cobra"
 )
 
